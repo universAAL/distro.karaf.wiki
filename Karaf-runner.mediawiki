@@ -6,36 +6,31 @@ At the end of this tutorial the reader will be able to:
 * install a simple universAAL application, namely the Lighting Example
 * configure 2 nodes running the Lighting example, both the client and server side
 
-Please note that we also support other way to run universAAL, refer to [[RD-Container|this]] page for more information.
+Please note that we also support other ways to run universAAL, refer to [https://github.com/universAAL/platform/wiki/Container|this page] for more information.
 
 
 == Introduction ==
-[http://karaf.apache.org/| Apache Karaf] is an implementation of OSGi based on Felix, in particular Karaf extends Felix with some extra features.
+[http://karaf.apache.org/|Apache Karaf] is an implementation of OSGi based on Felix, in particular Karaf extends Felix with some extra features.
 
-We recommend to use our pre-configured Karaf distribution for the universAAL project (namely the universAAL release). You can find [http://universaal.aaloa.org/| here] the universAAL releases available up to now.
+We recommend to use our pre-configured Karaf distribution for the universAAL project (namely the universAAL release). 
 
-In the following, we will refer to the universAAL release 3.2.0 as the most recent one (at the time this page was written), check the [https://github.com/universAAL/platform/wiki/RD-Release-History latest universAAL realase version] before you proceed.
-Below a list of useful links with extra documentation you might find interesting:
-* [[RD Instructions Release|How to prepare and run the universAAL release]]
-* [[RD Middleware|universAAL middleware configurations]]
+In the following, we will refer to the universAAL release 3.2.0 as the most recent one (at the time this page was written), check the [https://github.com/universAAL/platform/wiki/Release-History latest universAAL realase version] before you proceed.
 
 == Pre-requisites and background knowledge==  
 
 The universAAL release requires:
-* Java 1.6, please configure also the JAVA_HOME environment variable
- export JAVA_HOME=<PATH TO YOUR JAVA command, eg. usr/java/jdk1.5.0_07/bin/java>
+* Java 1.6+, please configure also the JAVA_HOME environment variable
+ export JAVA_HOME=<PATH TO YOUR JAVA command, eg. usr/java/jdk1.6.0_07/bin/java>
 '''PLEASE NOTE:''' Java 8 is not supported by Karaf 2.x.y, hence the universAAL release might not work properly. Java 8 is supported by Karaf 3.0.0+, so select the appropriate version accordingly.
 
-* [http://karaf.apache.org/index/community/download/archives.html#Karaf2.2.9| Apache Karaf 2.2.9]
-
 The reader should have some basic knowledge of:
-* OSGi and Apache Karaf, we suggest to read the [http://karaf.apache.org/manual/latest/index.html|  Karaf manual] and in particular the [http://karaf.apache.org/manual/latest/users-guide/provisioning.html| Karaf feature mechanism]
+* OSGi and Apache Karaf, we suggest to read the [http://karaf.apache.org/manual/latest/index.html Karaf manual] and in particular the [https://karaf.apache.org/manual/latest/provisioning Karaf feature mechanism]
 
 == Running the universAAL release ==
 
 The next steps will guide you in running the universAAL release.
 
-* Download the [https://github.com/universAAL/distro.karaf/archive/karaf2.2.9.zip universAAL preconfigured Karaf release]. This link will take you to the latest stable version of universAAL based on karaf 2.2.9 (find other versions [https://github.com/universAAL/distro.karaf here]).
+* Download the [https://github.com/universAAL/distro.karaf/releases/latest universAAL preconfigured Karaf release]. This link will take you to the latest stable version of universAAL (find other versions [https://github.com/universAAL/distro.karaf/releases here], or you can use the [https://github.com/universAAL/distro.karaf latest development version]).
 
 * Unzip the archive in you prefered location, as an example:
  universaal-3.2.0-on-karaf
@@ -48,7 +43,7 @@ The next steps will guide you in running the universAAL release.
   universaal-3.2.0-on-karaf/bin/karaf.bat clean [WINDOWS]
 '''NB:''' the ''clean'' argument, is a switch that tells karaf to clean the cache and any previous data of this instance. You may not need it if you don't need to change bundles or if you don't want to wipe the data (e.g: in production).
 
-* At this time, you should see the Karaf prompt command:
+* At this time, you should see the Karaf prompt command (Branding is updated since 3.4.0):
   
                                                    ':oxxd:                     
                                               .,cdkOkxdxkO,                    
@@ -167,6 +162,7 @@ which will output something like (actual versions, and IDs, might change):
  [  83] [Active     ] [            ] [   60] universAAL Middleware BusMember Tracker (OSGi) (3.2.0)
 
 Some explanations:
+* since 3.4.0 uAAL-MW feature is started on boot automatically, therefore there is no need to start it.
 * by installing a Karaf feature, you are provisioning your Karaf installation with all the OSGi bundles associated with the feature it-self. In our case, you just downloaded dozen of OSGi bundles from the universAAL repositories and you installed them in the right order.
 
 * you are running the universAAL middleware, hence you've started a new node configured by default as COORDINATOR for the default [https://github.com/universAAL/middleware/wiki/Design-Decisions-from-Consolidation#uSpaces| AAL Space]
@@ -201,7 +197,7 @@ We recommend using features, see [[Karaf-runner#Preparing_Karaf_feature_for_Hell
 
 = Running the Lighting example with Karaf =
 
-The Lighting example is a simple application developed to show how to use the universAAL platform. You can find [[RD-Lighting-Example-1| here]] a detailed description of the Lighting example.
+The Lighting example is a simple application developed to show how to use the universAAL platform. You can find [https://github.com/universAAL/platform/wiki/Lighting-Sample-Walkthrough here] a detailed description of the Lighting example.
 
 It is composed by 2 parts: the client side and the server side, both of them require the universAAL middleware in order to run.
 
@@ -353,10 +349,10 @@ Now you should see the Server and Client GUIs and you can play with the commands
 
 The main difference is that you are running an uSpace composed by 2 nodes. One node is the COORDINATOR of the uSpace and it runs the Lighting Server, the other node is a PEER that runs the Lighting Client.
 
-As soon as you invoke '''Get Lamps''' or '''ON/OFF''' buttons, the nodes exchange message over the [[RD-Overview| universAAL busses]]
+As soon as you invoke '''Get Lamps''' or '''ON/OFF''' buttons, the nodes exchange message over the [https://github.com/universAAL/platform/wiki#core-tutorials universAAL busses].
 
-Refer to [[RD-Middleware#Useful_karaf_features| this page]] to configure the universAAL middleware.
-
+<!-- Refer to [[RD-Middleware#Useful_karaf_features| this page]] to configure the universAAL middleware.
+-->
 = How to develop with Karaf =
 
 This section describes how to prepare a Karaf feature containing your own application based on universAAL middleware.
@@ -365,10 +361,8 @@ As you know, we love using universAAL with Karaf. In Karaf you can use the featu
 
 We recommend to read carefully the  [http://karaf.apache.org/manual/latest/users-guide/provisioning.html| Karaf feature page] before continuing.
 
-This tutorial assume you developed you first universAAL application named [[RD-Hello-World| Hello World!]].
+This tutorial assume you developed you first universAAL application named [https://github.com/universAAL/platform/wiki/Hello-World Hello World].
 
-This tutorial tells you how to implement a simple universAAL application by means of the AAL Studio, and it tells you also how to run it with Eclipse.
-You can read only the first part and follow this tutorial to learn how to run Hello World! on Karaf instead with Eclipse.
 
 == Preparing Karaf feature for Hello World! ==
 Ok, you have developed and tested the Hello World! application, hence you should have the following project in Eclipse
