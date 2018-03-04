@@ -1,15 +1,7 @@
-= How to run universAAL with Apache Karaf =
-This section describes how to use Apache Karaf with universAAL by using the Lighting Example. You can consider this tutorial as the starting point to run your own application.
-
-At the end of this tutorial the reader will be able to:
-* run the universAAL middleware with Karaf
-* install a simple universAAL application, namely the Lighting Example
-* configure 2 nodes running the Lighting example, both the client and server side
-
 Please note that we also support other ways to run universAAL, refer to [https://github.com/universAAL/platform/wiki/Container|this page] for more information.
 
 
-== Introduction ==
+= Introduction =
 [http://karaf.apache.org/|Apache Karaf] is an implementation of OSGi based on Felix, in particular Karaf extends Felix with some extra features.
 
 We recommend to use our pre-configured Karaf distribution for the universAAL project (namely the universAAL release). 
@@ -26,7 +18,7 @@ The universAAL release requires:
 The reader should have some basic knowledge of:
 * OSGi and Apache Karaf, we suggest to read the [http://karaf.apache.org/manual/latest/index.html Karaf manual] and in particular the [https://karaf.apache.org/manual/latest/provisioning Karaf feature mechanism]
 
-== Running the universAAL release ==
+= Running the universAAL release =
 
 The next steps will guide you in running the universAAL release.
 
@@ -185,7 +177,7 @@ Some explanations:
 
 * Lastly, you can find [[RD Middleware| here]] some more information on how to configure the universAAL middleware (configure the communication channels, discovery connectors or how to run universAAL without networks)
 
-== Provisioning Applications ==
+= Provisioning Applications =
 There are several ways to provision applications, throug one or more bundles, in karaf.
 
 # If the application is listed already in the features (ie: by running the <code>features:list</code> command), you may install it directly by running <code>features:install {feature-name}</code> command.
