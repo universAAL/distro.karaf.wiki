@@ -10,7 +10,7 @@ This tutorial assume you developed you first universAAL application named [https
 
 
 == Preparing Karaf feature for Hello World! ==
-Ok, you have [https://github.com/universAAL/platform/wiki/Lighting-Sample-Walkthrough developed] and [[Lightning_example tested]] the Hello World! application, hence you should have the following project in Eclipse
+Ok, you have [https://github.com/universAAL/platform/wiki/Lighting-Sample-Walkthrough developed] and [[Lightning-example|tested]] the Hello World! application, hence you should have the following project in Eclipse
 
 [[https://raw.githubusercontent.com/wiki/universAAL/platform/RD_015.png|frame|border|center|Hello World!]]
 
