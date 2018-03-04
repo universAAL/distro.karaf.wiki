@@ -14,7 +14,7 @@ Ok, you have [https://github.com/universAAL/platform/wiki/Lighting-Sample-Walkth
 
 [[https://raw.githubusercontent.com/wiki/universAAL/platform/RD_015.png|frame|border|center|Hello World!]]
 
-We will now see a small example on how to create your own feature. For a longer example [https://github.com/universAAL/applications/wiki/After-development#Testing_your_service_in_universAAL_Karafbased_distribution| see here].
+We will now see a small example on how to create your own feature. For a longer example [[Quick-start-guide-in-karaf-features|see here]].
 
 Our goal is to create a Karaf feature that:
 * it will install Hello World! on Karaf
