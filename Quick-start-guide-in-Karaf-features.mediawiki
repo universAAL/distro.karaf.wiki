@@ -70,6 +70,8 @@ Notice that if we have feature A that is dependent of feature B, and a feature C
 
 Furthermore, this dependencies are only taking into account in runtime.
 
-For further information click [here https://karaf.apache.org/manual/latest/provisioning].
+There is a [[Creating-a-new-feature-for-your-application template] you may follow which provides most of the project essentials to build your own feature.
+
+For further information on Features click [https://karaf.apache.org/manual/latest/provisioning|here].
 
 <b>Be careful when you define them as there is a risk of 'cycling' dependencies</b>.
