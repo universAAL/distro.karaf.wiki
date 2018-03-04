@@ -13,8 +13,8 @@ To reset the container: delete the _data_ folder; alternativelly add `clean` to 
 Karaf can be runned as background service by using the `start` and `stop` scripts instead of the `karaf` script. To access command line to background karaf service launch the `client` script.
 
 # Further Details
-* [Step-by-Step Guide](Running universAAL in Karaf)
-* [Running the Lightning Example](Lightning example)
-* [Some tips when developing with karaf](Developing in Karaf tips)
-* [System Properites, and other general configurations for universAAL](General configuration)
+* [Step-by-Step Guide](Running_universAAL_in_Karaf)
+* [Running the Lightning Example](Lightning_example)
+* [Some tips when developing with karaf](Developing_in_Karaf_tips)
+* [System Properites, and other general configurations for universAAL](General_configuration)
 * Docker File (Comming soon)
