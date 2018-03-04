@@ -1,0 +1,83 @@
+= Karaf features in universAAL =
+universAAL provides a feature hierarchy, where third-parties and universAAL bundles are listed in the correct order to be launched. This hierarchy also boosts to not have incompatibilities between third-party libraries when developing. In the case you need a third-party library you would need to check if such library is already provided by some of the feature repository and (if possible) use the same bundle/version. Otherwise you need to check they are compatible and will not provoke conflicts at runtime. 
+
+Currently universAAL has defined a set of repositories thought for different purposes where a hierarchy is established between them:
+
+[[https://raw.githubusercontent.com/wiki/universAAL/distro.karaf/feature_hierarchy.jpg]]
+
+<b>Figure. Hierarchy of universAAL feature repositories</b>
+
+== Ontologies Features == 
+[[https://raw.githubusercontent.com/wiki/universAAL/distro.karaf/feature_ont.jpg]]
+<b>Figure. ont.karaf.feature</b>
+
+== universAAL coordinator feature == 
+As you can see in the previous section universAAL provides a lot of components and corresponding features. If you feel lose at this point and don’t know how to start on it don’t worry because there is a solution for everything in this life ;-). 
+
+If you need to create a feature, it is because you need to run your application in a universAAL distribution. There are several sort of distributions, depending on the AAL Space configuration is intended for. In this case we are going to introduce the basic scenario where the AAL Space is composed by one node, so all bundles are running in that one. 
+
+These distributions are based on features. When you start the classic distribution it is installing a feature called <b>universAAL-coordinator</b> that references to runtime bundles, ontologies and managers to make the Runtime Support Platform run with the minimum set of components needed. Also some optional managers could be included such a <b>uAAL-UI.handler.gui.swing.BluesteelLAF</b> for launching Graphical User Interface modality.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/distro.karaf/feature_coordinator.jpg]]
+<b>Figure. universAAL coordinator feature</b>
+
+== Context features ==
+* ctxt.karaf.feature: It includes the different context components available in universAAL. 
+** uAAL-ctxt.CHe – The Context History Entrepot
+** uAAL-ctxt.Profiling.Server – The Profiling Server
+** uAAL – ctxt.Managers
+
+[[https://raw.githubusercontent.com/wiki/universAAL/distro.karaf/feature_ctxt.jpg]]
+
+<b>ctxt.karaf.features repository</b>
+
+== Security featues ==
+* security.karaf.feature: It contains security features
+** uAAL-Security.Authenticator.UserPassword.Client: For user and pass authentication
+** uAAL-Security.Authenticator.Profile: For the service authentication itself
+** uAAL-Security.Authenticator.Dummy: For simulating the authentication service. It is intended for developers, no real environments.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/distro.karaf/feature_security.jpg]]
+
+<b>Figure. security.karaf.features repository</b>
+
+== Remote Interoperability features ==
+[[https://raw.githubusercontent.com/wiki/universAAL/distro.karaf/feature_remote.jpg]]
+<b>Figure. remote.karaf.feature</b>
+
+== LDDI feature ==
+lddi.karaf.feature: It includes universAAL-LDDI-KNX feature for the LDDI framework for KNX based on the uAAL-MW
+
+[[https://raw.githubusercontent.com/wiki/universAAL/distro.karaf/feature_lddi.jpg]]
+
+<b>Figure. lddi.karaf.features repository</b>
+
+== UI feature ==
+* ui.karaf.feature: It contains UI component features
+** uAAL-UI.handler.gui.swing – The UI Swing handler
+** uAAL-UI.handler.gui.swing.BluesteelLAF – The UI Swing Handler’s LAF plugin for BlueSteel look and feel
+** uAAL-UI.handler.gui.swing.classicLAF – The UI Swing Handler’s LAF plugin for classic look and feel
+** uAAL-UI.resource.server – The UI Resource Server
+** uAAL-UI.handler.web – The UI Web handler (deprecated)
+** uAAL-UI.handler.web.html – The new UI Web handler
+** uAAL-UI.DM – The UI Dialog Manager
+
+[[https://raw.githubusercontent.com/wiki/universAAL/distro.karaf/feature_UI_swing.jpg]]
+
+<b>Figure. uAAL-UI.handler.gui.swing feature</b>
+
+[[https://raw.githubusercontent.com/wiki/universAAL/distro.karaf/feature_UI_classic.jpg]]
+
+<b>Figure. uAAL-UI.handler.gui.swing.classicLAF feature</b>
+
+[[https://raw.githubusercontent.com/wiki/universAAL/distro.karaf/feature_UI_web.jpg]]
+
+<b>Figure. uAAL-UI.handler.web.html feature</b>
+
+[[https://raw.githubusercontent.com/wiki/universAAL/distro.karaf/feature_UI_internationalization.jpg]]
+
+<b>Figure. uAAL-UI.Internationalization feature</b>
+
+[[https://raw.githubusercontent.com/wiki/universAAL/distro.karaf/feature_UI_dm.jpg]]
+
+<b>Figure. uAAL-UI.DM feature</b>

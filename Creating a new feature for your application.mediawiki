@@ -1,0 +1,68 @@
+= Creating a new feature for your application =
+To create a new feature for your application is not difficult. You need to go to Eclipse and: 
+* Click on <b>File->New->Project…</b> to create a new Maven project with Maven Wizard.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/distro.karaf/guide_maven-project.jpg]]
+
+<b>Figure. New maven project</b>
+
+* The Maven project wizard is simple, just select where you want to locate the new project (by default it will be located in a new file in the workspace). Before clicking next make sure <b>Create a simple project</b> is <b>NOT</b> selected.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/distro.karaf/guide_project-location.jpg]]
+
+<b>Figure. Select project name and location</b>
+
+* To add an Archetype to this list click on <b>Add archetype</b> button. The next step is straight forward, fill in the information you are given about the archetype (Maven will look up this Archetype as it does for any other artifact, by looking up the remote repositories listed in your settings XML. repository URL parameter is not mandatory, as long as you have the universAAL Nexus repository listed in your settings (which you will if you followed the maven configuration procedure)). This step is done only once because the archetype is installed in the local repository, and therefore is listed in the archetype catalog.
+** groupID: org.universAAL.samples
+** artifactID: karaf.feature-archetype 
+** version: <The version of universAAL you will use>
+
+[[https://raw.githubusercontent.com/wiki/universAAL/distro.karaf/guide_archetype.jpg]]
+
+<b>Figure. Add feature archetype</b>
+
+* Then look for feature archetype. Once the archetype is selected click next, and fill in the last required information. This is the groupID, artifactID, version that your new project should have.
+* Click on finish and you are ready to go (after a while because it could take some time).
+
+[[https://raw.githubusercontent.com/wiki/universAAL/distro.karaf/guide_feature_project.jpg]]
+
+<b>Figure. New feature project</b>
+
+* Modify the feature according to your application. The previous step generates an empty xml. Now, it is an example of how it should looks like as a feature. Text in red are conventions in universAAL and musn’t be changed. Text in capitals and bold are texts that must be modified according to your application but also some considerations must be taken into account:
+** Applications may be dependent of platform managers not included in the coordinator feature, then you need to add the corresponding dependencies
+** Add those third-party features/bundles that your application needs and are not provided by the universAAL core. <b>VERY IMPORTANT!!!</b>
+** Add ontology features needed from universAAL and/or your own
+** Finally, add your bundles 
+
+
+    <?xml version="1.0" encoding="UTF-8"?>
+    <features name="universAAL-Service" xmlns="http://karaf.apache.org/xmlns/features/v1.0.0">
+           <!-- Add here repositories if needed -->
+           <repository>mvn:GROUP_ID/ARTIFACT_ID/VERSION/xml/features</repository>
+           …
+           <feature name="uAAL-Service-SERVICE_NAME" description="SERVICE_DESCRIPTION" version="SERVICE-VERSION" resolver='(obr)'>
+               <!-- Third party dependency-->
+               <feature>third-party</feature> 
+                   <bundle>third-party</bundle> 
+                   …
+                   <!-- Ontologies -->
+                   <feature>uAAL-Ont.ONTOLOGY_NAME</feature>
+                   <feature>ontology</feature> 
+                    … 
+                   <!-- Application -->
+                   <bundle start-level='70' start='true'>mvn:<b>GROUP_ID/ARTIFACT_ID/VERSION</b></bundle>
+            </feature>
+    </features>
+
+
+== Using a karaf feature in universAAL distributions == 
+Features are installed as normal maven projects from Eclipse or command prompt. 
+In order to automatically include this feature as the list of features edit “etc/org.apache.karaf.features.cfg” file of your karaf distribuition and add at <b>featuresRepositories</b> section the provision of your application feature in the form of:
+
+	mvn:${feature.groupId}/${feature.artifactId}/${feature.version}/xml/features
+
+Replace the variables (expressed in the form ${var}) for the group, artifact and version of the project for your feature.
+
+To ensure your feature starts when the distribution is started, add the name of your feature at <b>featuresBoot</b> section of the same file.
+
+Run the distribution and enjoy!

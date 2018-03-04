@@ -15,6 +15,10 @@ Karaf can be runned as background service by using the `start` and `stop` script
 # Further Details
 * [Step-by-Step Guide](Running-universAAL-in-Karaf)
 * [Running the Lightning Example](Lightning-example)
+* Features
+   * [universAAL core Features](Karaf-features-in-universAAL)
+   * [Quick guide to create your own features](Quick-start-guide-in-Karaf-features)
+   * [Step-by-step creating custom feature](Creating-a-new-feature-for-your-application)
 * [Some tips when developing with karaf](Developing-in-Karaf-tips)
 * [System Properites, and other general configurations for universAAL](General-configuration)
 * Useful karaf commands (Comming soon)
