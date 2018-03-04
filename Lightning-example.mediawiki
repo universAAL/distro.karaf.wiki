@@ -14,7 +14,7 @@ We will guide you in installing the Lighting example in 2 different scenarions:
 * run the client and server side on the same Karaf instance
 * run the client and the server on two distinct Karaf instances
 
-Before running the Lighting example, it is required to start the universAAL release (see [[#Running_the_universAAL_release| previous section]]).
+Before running the Lighting example, it is required to [[Running-universAAL-in-Karaf#Running_the_universAAL_release|start the universAAL release]].
 
 == Running the Lighting Example of one Karaf instance ==
 
