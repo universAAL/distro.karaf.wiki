@@ -185,5 +185,5 @@ There are several ways to provision applications, throug one or more bundles, in
 # Default feature repositories are listed in ''etc/org.apache.karaf.features.cfg'' file. You may even select there which features should the container install on boot (by adding the comma separated feature names to the ''featuresBoot'' property).
 # If your application is just a bundle you can copy the jar bundle to the ''deploy'' folder. In fact for any file created in this folder, karaf will automatically attempt to install it; if it is a bundle it will start it, if it is a library jar it will wrap it, if it is a feature xml it will install all features described in it.
 
-We recommend using features, see [[Developing_in_Karaf#Preparing_Karaf_feature_for_Hello_World an example of feature configuration]].
+We recommend using features, see [[Developing_in_Karaf_tips#preparing-karaf-feature-for-hello-world an example of feature configuration]].
 
