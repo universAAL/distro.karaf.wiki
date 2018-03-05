@@ -13,6 +13,9 @@
    3. create your own [karaf features](https://karaf.apache.org/manual/latest/provisioning), copy the _feature.xml_ file to _deploy_ folder or [configure your Karaf container](Creating-a-new-feature-for-your-application#using-a-karaf-feature-in-universaal-distributions).
 6. Debugging, the Karaf distro is already set up to be debug-able. To debug from Eclipse, create a new debug configuration from Run > Debug Configurations > Remote Java Application > New. Name the newly created config and edit its Connection Properties to host: localhost, and port: 5005. Once the Karaf distro is running, select this debug configuration from Eclipse and click Debug. Any breakpoint you set in your code or in uAAL source code will interrupt like debugging as usual.
 
+## Video tutorial
+[![Using Karaf to run universAAL IoT](https://img.youtube.com/vi/kXyEz2EyLAM/0.jpg)](https://www.youtube.com/watch?v=kXyEz2EyLAM)
+
 ## Quick Notes
 To reset the container: delete the _data_ folder; alternativelly add `clean` to the launching command (which just deletes the _data_ folder automatically)
 
