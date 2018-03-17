@@ -50,7 +50,7 @@ Now you can play with the GUI:
 # switch on/off (click '''ON''' or '''OFF''' buttons)
 
 == Running the Lighting example on 2 Karaf instances ==
-Now you want to show you how to configure a more complicated scenario.
+To configure a more complicated scenario, where the server and client are not running in the same network node.
 The scenario is composed by:
 * one node configured as COORDINATOR that creates the default AAL Space
 * the COORDINATOR runs the Lighting server side

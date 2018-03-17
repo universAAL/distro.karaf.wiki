@@ -16,3 +16,12 @@ Notice this folder is organized as if this where the root karaf folder, yet ther
 * Just by changing karaf plugin version in the _pom.xml_ file the base karaf version used is changed. 
 
 Please read about [karaf](https://karaf.apache.org/manual/latest/) to get the best result.
+
+## Selecting universAAL and Karaf versions
+In the _assembly_ branch selecting universAAL is as easy as changing the pom.xml version to the universAAL version you need (possibly the _uAAL.karaf.feature_ dependency version also).
+To change the karaf version just change the karaf.version property (it will affect all the _org.apache.karaf.x_ dependencies and plugins).
+
+### Running universAAL 3.3.0 and below on Karaf 3.x and above
+_mw.karaf.shell.universAAL.osgi_ (which provides universAAL karaf commands) and _mw.connectors.deploy.karaf.osgi_ (providing the automatic deploy function) are based on the karaf interfaces. Previous to 3.4.0 these interfaces were fixed to karaf 2.x; thus you will have problems trying to run in this configuration.
+
+To solve it you need to create a version of these artifacts where versions of karaf interfaces are bracked, i.e: something like __[2.2,4.0)__

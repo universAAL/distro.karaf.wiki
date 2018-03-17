@@ -10,8 +10,8 @@
 5. To deploy your own apps there are different methods
    1. you may add your modules (a.k.a. bundles) to the _deploy_ folder. Every jar file placed in this folder is automatically installed, and uninstalled if it is removed. This is only recommended for tests - the start order is not reliable.
    2. Manually install the bundle, using the command `install`. For bundles compiled with Maven this is like `install mvn:groupId/artifactId/version` (add ''wrap:'' before ''mvn:'' if it's a jar library rather than a OSGi bundle).
-   3. create your own [karaf features](https://karaf.apache.org/manual/latest/provisioning), copy the _feature.xml_ file to _deploy_ folder or [configure your Karaf container](Creating-a-new-feature-for-your-application#using-a-karaf-feature-in-universaal-distributions).
-6. Debugging, the Karaf distro is already set up to be debug-able. To debug from Eclipse, create a new debug configuration from Run > Debug Configurations > Remote Java Application > New. Name the newly created config and edit its Connection Properties to host: localhost, and port: 5005. Once the Karaf distro is running, select this debug configuration from Eclipse and click Debug. Any breakpoint you set in your code or in uAAL source code will interrupt like debugging as usual.
+   3. create [your own karaf features](Creating-a-new-feature-for-your-application), copy the _feature.xml_ file to _deploy_ folder or [configure your Karaf container](Creating-a-new-feature-for-your-application#using-a-karaf-feature-in-universaal-distributions).
+6. [Debugging](Debuging-with-karaf), the Karaf distro is already set up to be debug-able. To debug from Eclipse, create a new debug configuration from Run > Debug Configurations > Remote Java Application > New. Name the newly created config and edit its Connection Properties to host: localhost, and port: 5005. Once the Karaf distro is running, select this debug configuration from Eclipse and click Debug. Any breakpoint you set in your code or in uAAL source code will interrupt like debugging as usual.
 
 ## Video tutorial
 [![Using Karaf to run universAAL IoT](https://img.youtube.com/vi/kXyEz2EyLAM/0.jpg)](https://www.youtube.com/watch?v=kXyEz2EyLAM)
@@ -20,15 +20,16 @@
 To reset the container: delete the _data_ folder; alternativelly add `clean` to the launching command (which just deletes the _data_ folder automatically)
 
 Karaf can be runned as background service by using the `start` and `stop` scripts instead of the `karaf` script. To access command line to background karaf service launch the `client` script.
+<!-- Add links, or wikis for setting karaf up as a service in windows, linux and the needed modifications in the RPi-->
 
 # Further Details
 * [Step-by-Step Guide](Running-universAAL-in-Karaf)
 * [Running the Lightning Example](Lightning-example)
 * Features
    * [universAAL core Features](Karaf-features-in-universAAL)
-   * [Quick guide to create your own features](Quick-start-guide-in-Karaf-features)
    * [Step-by-step creating custom feature](Creating-a-new-feature-for-your-application)
-* [Some tips when developing with karaf](Developing-in-Karaf-tips)
+* [Debugging](Debuging-with-karaf)
+* [Useful karaf commands](Karaf-Commands)
 * [System Properites, and other general configurations for universAAL](General-configuration)
-* Useful karaf commands (Comming soon)
-* Docker File (Comming soon)
+* [Docker File](Docker)
+* [Trouble shooting](FAQ)

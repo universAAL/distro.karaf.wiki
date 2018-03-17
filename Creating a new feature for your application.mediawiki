@@ -1,4 +1,4 @@
-= Creating a new feature for your application =
+= Creating a new feature for your application using Eclipse =
 To create a new feature for your application is not difficult. You need to go to Eclipse and: 
 * Click on <b>File->New->Project…</b> to create a new Maven project with Maven Wizard.
 
@@ -28,11 +28,34 @@ To create a new feature for your application is not difficult. You need to go to
 
 <b>Figure. New feature project</b>
 
-* Modify the feature according to your application. The previous step generates an empty xml. Now, it is an example of how it should looks like as a feature. Text in red are conventions in universAAL and musn’t be changed. Text in capitals and bold are texts that must be modified according to your application but also some considerations must be taken into account:
-** Applications may be dependent of platform managers not included in the coordinator feature, then you need to add the corresponding dependencies
-** Add those third-party features/bundles that your application needs and are not provided by the universAAL core. <b>VERY IMPORTANT!!!</b>
-** Add ontology features needed from universAAL and/or your own
-** Finally, add your bundles 
+= Create a new feature using Maven =
+Same as above can be achieved through maven commands. After all the Ecplise process we have just explained uses undelying maven processes to achieve this objective (Fill in the version of universAAL you are using).
+
+  mvn dependency:get archetype:crawl -DartifactId=org.universAAL.samples -DgroupId=karaf.feature-archetype -Dversion=... -DremoteRepositories=uaal::default::http://depot.universaal.org/maven-repo/releases/,uaal-snapshot::default::http://depot.universaal.org/maven-repo/snapshots/,uaal-p1::default::http://nexus.lst.tfo.upm.es/content/groups/public/
+
+Previous command only needs to be executed once per universAAL version you use (it just downloads and registers the archetype, once registered you can use it as many times as needed)
+
+  mvn archetype:generate -DarchetypeArtifactId=org.universAAL.samples -DarchetypeGroupId=karaf.feature-archetype -DarchetypeVersion=... 
+
+= Modify your new feature =
+You now need to modify the feature according to your application. 
+The previous step (either eclipse or maven altenrative) generates an empty src/features/features.xml . 
+Now, it is an example of how it should looks like as a feature. 
+Text in red are conventions in universAAL and musn’t be changed. 
+Text in capitals and bold are texts that must be modified according to your application but also some considerations must be taken into account:
+* Applications may be dependent of platform managers, or other modules not included in the coordinator feature, then you need to add the corresponding dependencies
+* Add those third-party features/bundles that your application needs and are not provided by the universAAL core. <b>VERY IMPORTANT!!!</b>
+* Add ontology features needed from universAAL and/or your own
+* Finally, add your bundles 
+
+Check list:
+* ensure all your feature repositories (where you'll find your dependency features) are listed.
+* ensure you have as many features as you need. You may define features per module, or per functionality, or per application. Take into account what you need for each, and how they are supposed to be deployed. For Example you may have a client and a server features for your application.
+* ensure each feature has its own distinct name (different also from imported repositories)
+* ensure each feature has listed is dependency features. Concretely look for ontologies, and platform manangers
+* ensure each feature has third party library dependencies it needs. They may be available in .ogsi package, which makes it convenient (you may use a standard url as shown for your bundles below). If they are standard Java library jars you need to add '''wrap:''' preceding your url so the loader knows.
+* ensure each bundle has a correct starting level. For universAAL applications 80 should be ok. Start level indicates the order in which bundles should be loaded, in case of universAAL all its features are defined to start before 80.
+* ensure each bundle is started, if needed. This ensures bundles do not need to be started manually after installing a particular feature. 
 
 
     <?xml version="1.0" encoding="UTF-8"?>
@@ -54,12 +77,20 @@ To create a new feature for your application is not difficult. You need to go to
             </feature>
     </features>
 
+For more information please read our [[Karaf-features-primer|summary on features]], or go in depth reading [https://karaf.apache.org/manual/latest/provisioning the karaf manual on provisioning].
 
-== Using a karaf feature in universAAL distributions == 
-Features are installed as normal maven projects from Eclipse or command prompt. 
-In order to automatically include this feature as the list of features edit “etc/org.apache.karaf.features.cfg” file of your karaf distribuition and add at <b>featuresRepositories</b> section the provision of your application feature in the form of:
+= Using the karaf feature in universAAL distributions = 
+Features are installed as normal maven projects from Eclipse or maven command prompt.
 
-	mvn:${feature.groupId}/${feature.artifactId}/${feature.version}/xml/features
+In karaf you may use the command:
+ 
+  feature:repo-add mvn:${feature.groupId}/${feature.artifactId}/${feature.version}/xml/features
+
+to make its features available. Replace the variables (expressed in the form ${var}) for the group, artifact and version of the project for your feature.
+
+In order to automatically include your features in the default list of features in a karaf distribution, edit “etc/org.apache.karaf.features.cfg” file of your karaf distribuition and add at <b>featuresRepositories</b> section the provision of your application feature in the form of:
+
+  mvn:${feature.groupId}/${feature.artifactId}/${feature.version}/xml/features
 
 Replace the variables (expressed in the form ${var}) for the group, artifact and version of the project for your feature.
 
