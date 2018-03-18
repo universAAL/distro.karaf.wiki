@@ -20,7 +20,9 @@
 To reset the container: delete the _data_ folder; alternativelly add `clean` to the launching command (which just deletes the _data_ folder automatically)
 
 Karaf can be runned as background service by using the `start` and `stop` scripts instead of the `karaf` script. To access command line to background karaf service launch the `client` script.
-<!-- Add links, or wikis for setting karaf up as a service in windows, linux and the needed modifications in the RPi-->
+To set up karaf as a system daemon, try using the [service wrapper](https://karaf.apache.org/manual/latest/#_service_wrapper) feature.
+
+In embedded systems, using the JVM's distribution for ARM architecture (like the Raspberry Pi) for example, the standard karaf script may fail. The _server_ flag is not recognized, the solution [is simple](http://icodebythesea.blogspot.com.br/2013/04/adventure-time-apache-karaf-on.html): edit _bin/karaf_ and remove the server tag.
 
 # Further Details
 * [Step-by-Step Guide](Running-universAAL-in-Karaf)
