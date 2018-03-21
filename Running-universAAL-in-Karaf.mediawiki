@@ -39,49 +39,8 @@ For Windows
 '''NB:''' the ''clean'' argument, is a switch that tells karaf to clean the cache and any previous data of this instance. You may not need it if you don't need to change bundles or if you don't want to wipe the data (e.g: in production).
 
 * At this time, you should see the Karaf prompt command (Branding may differ for versions prior to 3.4.0):
-<pre>                                                                
-                   ▓                                              
-                                               ▒▒▒▒▒▒▒▒▒▒▒▒▒      
-              ▓▓      ██▓▓       ▓▓▓    ▒▒▒▒▒▒▒▒█▓▒▒▒▒▒▒▒▒▒▒▒▒▒   
-             ▓▓▓  █████████     ▓▓▓▓▒▒▒▒▒▒▒▒█████████▒▒▒▒▒▒▒▒▒▒▒  
-                 ████████████ ░░▒▒▒▒▒▒▒▒▒▒▒████████████▒▒▒▒▒▒▒▒▒▒ 
-        ▓▓▓▓    █████████████▓▓░▒▒▒▒▒▓▓▓▓▒█████████████▒▒▒▒▒▒▒▒▒▒ 
-        ▓▓▓     █████████████▓▓░▒▒▒▒▒▓▓▓▒▒█████████████▒▒▒▒▒▒▒▒▒▒ 
-             ▓▓▓█████████████░░░▒▓▓▒▒▒▒▒▒▒█████████████▒▒▒▒▒▒▒▒▒▒ 
-   ▓▓▓▓     ▓▓▓▓█████████████░░░▓▓▓▓▒▒▒▒▒▒█████████████▒▒▒▒▒▒▒▒▒▒ 
-             ▓▓▓█████████████░░░▒▓▓▒▒▒▒▒▒▒█████████████▒▒▒▒▒▒▒▒▒  
-        ▓▓▓▓    █████████████▓▓▓▒▒▒▒▒▓▓▓▓▒█████████████▒▒▒▓▒▒▒▒▒  
-       ▓▓▓▓▓    █████████████▓▓▓▒▒▒▒▒▓▓▓▓▒█████████████▒▒▓▓▒▒▒▒   
-              ▓▒█████████████▓░░▓▓▓▓▒▒▒▒▒▒█████████████▒▒▒▒▒▒▒▒   
-            ▓▓▓▓█████████████░░▓▓▓▓▓▓▒▒▒▒▓█████████████▒▒▒▒▒▒▒    
-            ▓▓▓▓██████████████░▒▓▓▓▓▒▒▒▒▒▒█████████████▒▒▒▒▒▒     
-                 ██████████████▓▒▒▒▒▒▓▓▓▓██████████████▒▒▒▓▒      
-                 █████████████████▒▒▓▓████████████████▒▒▒▓▓▓      
-                 ▓████████████████████████████████████▒▒▒▒        
-                   ██████████████████████████████████▓▓▒▒         
-                    ████████████████████████████████▓▓▓▓          
-                     ░████████████████████████████▒▒▒▒            
-                     ░░░████████████████████████▓▓▓▒▒   ▓▓▓▓      
-                      ░░░░███████████████████▒▒▓▓▓▓      ▓▓▒      
-                      ▓▓▓▓░░░░░██████████▒▓▓▓▓▒▒▒▒  ▓▓▓           
-                     ▒▓▓▓▓▓░░░░▓▓▓▓▓▓▒▒▒▒▓▓▓▓▓▒▒   ▓▓▓▓▓          
-                      ▓▓▓▓░░░░░░▓▓▓▓▒▒▒▒▒▒▓▓▓▒      ▒▓            
-                         ░░▓▓▓▓░▒▒▒▒▓▓▓▓▓▒▒▒  ▓▓▓▓▓               
-                           ▓▓▓▓▒▒▒▒▒▓▓▓▓▓▒    ▓▓▓▓▓               
-                            ▓▒░░▒▒▒▒▒▒▒    ▒                      
-                                ▓▓▓▓     ▓▓▓▓▓                    
-                                ▓▓▓▓      ▓▓▓                     
-                                     ▓▓▓                          
-                                     ▓▓▓▓                         
-                                      ▓                           
-    universAAL IoT (3.4.0)
-  
-  Hit '<tab>' for a list of available commands
-  and '[cmd] --help' for help on a specific command.
-  Hit '<ctrl-d>' or 'osgi:shutdown' to shutdown Karaf. 
-  
-  karaf@uAAL>
-</pre>
+
+[[https://raw.githubusercontent.com/wiki/universAAL/distro.karaf/karaf_startup.png]]
 
 After a some time (depending if it is your first time, which maven and karaf need to automatically download everything), you should see something like this in the shell:
 
