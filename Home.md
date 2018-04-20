@@ -34,4 +34,4 @@ In embedded systems, using the JVM's distribution for ARM architecture (like the
 * [Useful karaf commands](Karaf-Commands)
 * [System Properites, and other general configurations for universAAL](General-configuration)
 * [Docker File](Docker)
-<!--* [Trouble shooting](FAQ)-->
+* [Trouble shooting](FAQ)
