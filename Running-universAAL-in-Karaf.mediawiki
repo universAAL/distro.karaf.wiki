@@ -209,7 +209,7 @@ Some explanations:
  ----------------------------------------
  * Peer ID: 89d9d2b2-ce62-4123-bb60-d4a5a11f1d54 - Peer Role: COORDINATOR
 
-* Lastly, you can find [https://github.com/universAAL/middleware/wiki|here] some more information on how to configure the universAAL middleware (configure the communication channels, discovery connectors or how to run universAAL without networks)
+* Lastly, you can find [https://github.com/universAAL/middleware/wiki | here] some more information on how to configure the universAAL middleware (configure the communication channels, discovery connectors or how to run universAAL without networks)
 
 = Provisioning Applications =
 There are several ways to provision applications, throug one or more bundles, in karaf.
